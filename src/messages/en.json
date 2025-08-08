@@ -1,0 +1,25 @@
+{
+	"home": {
+		"title": "Welcome to MySite",
+		"description": "This is the home page.",
+		"metadata": {
+			"title": "Home - MySite",
+			"description": "Welcome to our homepage."
+		}
+	},
+	"about": {
+		"title": "About Us",
+		"description": "This is the about page.",
+		"metadata": {
+			"title": "About Us - MySite",
+			"description": "Learn more about us on this page."
+		}
+	},
+
+	"navigation": {
+		"menu": {
+			"about": "About",
+			"contact": "Contact"
+		}
+	}
+}

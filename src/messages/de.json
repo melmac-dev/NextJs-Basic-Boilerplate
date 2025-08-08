@@ -1,0 +1,18 @@
+{
+	"home": {
+		"title": "Willkommen bei MeineSeite",
+		"description": "Dies ist die Startseite.",
+		"metadata": {
+			"title": "Startseite - MeineSeite",
+			"description": "Willkommen auf unserer Homepage."
+		}
+	},
+	"about": {
+		"title": "Über uns",
+		"description": "Das ist die Über-uns-Seite.",
+		"metadata": {
+			"title": "Über uns - MeineSeite",
+			"description": "Erfahren Sie mehr über uns auf dieser Seite."
+		}
+	}
+}
