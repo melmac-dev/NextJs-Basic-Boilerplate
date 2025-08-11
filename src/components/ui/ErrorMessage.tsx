@@ -43,13 +43,15 @@ const ErrorMessage: React.FC<ErrorMessageProps> = ({
 
 	const variantClasses = {
 		default: {
-			container: 'bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-200',
+			container:
+				'bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-200',
 			icon: 'text-red-500 dark:text-red-400',
 			title: 'text-red-900 dark:text-red-100',
 			dismiss: 'text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-200',
 		},
 		destructive: {
-			container: 'bg-red-50 border-red-300 text-red-900 dark:bg-red-950/50 dark:border-red-800 dark:text-red-100',
+			container:
+				'bg-red-50 border-red-300 text-red-900 dark:bg-red-950/50 dark:border-red-800 dark:text-red-100',
 			icon: 'text-red-600 dark:text-red-400',
 			title: 'text-red-900 dark:text-red-100',
 			dismiss: 'text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-200',
@@ -59,7 +61,8 @@ const ErrorMessage: React.FC<ErrorMessageProps> = ({
 				'bg-yellow-50 border-yellow-200 text-yellow-800 dark:bg-yellow-900/20 dark:border-yellow-700 dark:text-yellow-200',
 			icon: 'text-yellow-500 dark:text-yellow-400',
 			title: 'text-yellow-900 dark:text-yellow-100',
-			dismiss: 'text-yellow-500 hover:text-yellow-700 dark:text-yellow-400 dark:hover:text-yellow-200',
+			dismiss:
+				'text-yellow-500 hover:text-yellow-700 dark:text-yellow-400 dark:hover:text-yellow-200',
 		},
 		info: {
 			container:
@@ -88,15 +91,15 @@ const ErrorMessage: React.FC<ErrorMessageProps> = ({
 				return (
 					<svg
 						className={`${iconSizes[size]} ${variantClasses[variant].icon}`}
-						fill='none'
-						viewBox='0 0 24 24'
-						stroke='currentColor'
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
 					>
 						<path
-							strokeLinecap='round'
-							strokeLinejoin='round'
+							strokeLinecap="round"
+							strokeLinejoin="round"
 							strokeWidth={2}
-							d='M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z'
+							d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
 						/>
 					</svg>
 				);
@@ -104,15 +107,15 @@ const ErrorMessage: React.FC<ErrorMessageProps> = ({
 				return (
 					<svg
 						className={`${iconSizes[size]} ${variantClasses[variant].icon}`}
-						fill='none'
-						viewBox='0 0 24 24'
-						stroke='currentColor'
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
 					>
 						<path
-							strokeLinecap='round'
-							strokeLinejoin='round'
+							strokeLinecap="round"
+							strokeLinejoin="round"
 							strokeWidth={2}
-							d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+							d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
 						/>
 					</svg>
 				);
@@ -120,15 +123,15 @@ const ErrorMessage: React.FC<ErrorMessageProps> = ({
 				return (
 					<svg
 						className={`${iconSizes[size]} ${variantClasses[variant].icon}`}
-						fill='none'
-						viewBox='0 0 24 24'
-						stroke='currentColor'
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
 					>
 						<path
-							strokeLinecap='round'
-							strokeLinejoin='round'
+							strokeLinecap="round"
+							strokeLinejoin="round"
 							strokeWidth={2}
-							d='M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+							d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
 						/>
 					</svg>
 				);
@@ -142,32 +145,30 @@ const ErrorMessage: React.FC<ErrorMessageProps> = ({
 	`.trim();
 
 	return (
-		<div className={containerClasses} role='alert'>
-			<div className='flex'>
-				{showIcon && <div className='flex-shrink-0'>{getIcon()}</div>}
+		<div className={containerClasses} role="alert">
+			<div className="flex">
+				{showIcon && <div className="flex-shrink-0">{getIcon()}</div>}
 				<div className={`${showIcon ? 'ml-3' : ''} flex-1`}>
-					{title && <h3 className={`font-medium ${variantClasses[variant].title} mb-1`}>{title}</h3>}
-					<div className='text-sm'>{errorMessage}</div>
+					{title && (
+						<h3 className={`font-medium ${variantClasses[variant].title} mb-1`}>{title}</h3>
+					)}
+					<div className="text-sm">{errorMessage}</div>
 				</div>
 				{dismissible && onDismiss && (
-					<div className='ml-auto pl-3'>
-						<div className='-mx-1.5 -my-1.5'>
+					<div className="ml-auto pl-3">
+						<div className="-mx-1.5 -my-1.5">
 							<button
-								type='button'
+								type="button"
 								onClick={onDismiss}
-								className={`
-									inline-flex rounded-md p-1.5 focus:outline-none focus:ring-2 focus:ring-offset-2
-									transition-colors duration-200
-									${variantClasses[variant].dismiss}
-								`}
-								aria-label='Dismiss error'
+								className={`inline-flex rounded-md p-1.5 transition-colors duration-200 focus:ring-2 focus:ring-offset-2 focus:outline-none ${variantClasses[variant].dismiss} `}
+								aria-label="Dismiss error"
 							>
-								<svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+								<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 									<path
-										strokeLinecap='round'
-										strokeLinejoin='round'
+										strokeLinecap="round"
+										strokeLinejoin="round"
 										strokeWidth={2}
-										d='M6 18L18 6M6 6l12 12'
+										d="M6 18L18 6M6 6l12 12"
 									/>
 								</svg>
 							</button>

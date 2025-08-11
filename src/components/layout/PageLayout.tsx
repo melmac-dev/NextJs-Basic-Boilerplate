@@ -39,14 +39,14 @@ const PageLayout: React.FC<PageLayoutProps> = ({
 		<div className={`w-full ${spacingClasses[spacing]} ${className}`}>
 			<div className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}>
 				{(title || subtitle) && (
-					<div className='text-center mb-12 lg:mb-16'>
+					<div className="mb-12 text-center lg:mb-16">
 						{title && (
-							<h1 className='text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 animate-fade-in'>
+							<h1 className="text-foreground animate-fade-in mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">
 								{title}
 							</h1>
 						)}
 						{subtitle && (
-							<p className='text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto animate-slide-up'>
+							<p className="text-muted-foreground animate-slide-up mx-auto max-w-3xl text-lg sm:text-xl">
 								{subtitle}
 							</p>
 						)}

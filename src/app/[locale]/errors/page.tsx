@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+
 import ErrorExamples from '../../../components/examples/ErrorExamples';
 
 interface ErrorPageProps {
@@ -16,7 +17,7 @@ export default async function ErrorPage({ params }: ErrorPageProps) {
 	setRequestLocale(locale);
 
 	return (
-		<div className='container mx-auto px-4 py-8'>
+		<div className="container mx-auto px-4 py-8">
 			<ErrorExamples />
 		</div>
 	);

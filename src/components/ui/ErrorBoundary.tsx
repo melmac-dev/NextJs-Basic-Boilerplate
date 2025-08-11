@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';
+
 import ErrorMessage from './ErrorMessage';
 
 interface ErrorBoundaryProps {
@@ -60,13 +61,13 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
 			// Default error UI
 			return (
-				<div className='min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 p-4'>
-					<div className='max-w-md w-full'>
+				<div className="flex min-h-screen items-center justify-center bg-gray-50 p-4 dark:bg-gray-900">
+					<div className="w-full max-w-md">
 						<ErrorMessage
-							title='Something went wrong'
+							title="Something went wrong"
 							message={this.state.error.message}
-							variant='destructive'
-							size='lg'
+							variant="destructive"
+							size="lg"
 							bordered={true}
 							dismissible={true}
 							onDismiss={() => {
@@ -79,17 +80,19 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 						/>
 
 						{this.props.showErrorDetails && process.env.NODE_ENV === 'development' && (
-							<div className='mt-4 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg'>
-								<h4 className='font-medium text-gray-900 dark:text-gray-100 mb-2'>Error Details:</h4>
-								<pre className='text-xs text-gray-600 dark:text-gray-400 overflow-auto'>
+							<div className="mt-4 rounded-lg bg-gray-100 p-4 dark:bg-gray-800">
+								<h4 className="mb-2 font-medium text-gray-900 dark:text-gray-100">
+									Error Details:
+								</h4>
+								<pre className="overflow-auto text-xs text-gray-600 dark:text-gray-400">
 									{this.state.error.stack}
 								</pre>
 								{this.state.errorInfo && (
 									<>
-										<h4 className='font-medium text-gray-900 dark:text-gray-100 mt-4 mb-2'>
+										<h4 className="mt-4 mb-2 font-medium text-gray-900 dark:text-gray-100">
 											Component Stack:
 										</h4>
-										<pre className='text-xs text-gray-600 dark:text-gray-400 overflow-auto'>
+										<pre className="overflow-auto text-xs text-gray-600 dark:text-gray-400">
 											{this.state.errorInfo.componentStack}
 										</pre>
 									</>
@@ -97,10 +100,10 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 							</div>
 						)}
 
-						<div className='mt-6 text-center'>
+						<div className="mt-6 text-center">
 							<button
 								onClick={() => window.location.reload()}
-								className='inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200'
+								className="inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
 							>
 								Reload Page
 							</button>

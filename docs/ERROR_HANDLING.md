@@ -26,15 +26,15 @@ import ErrorMessage from '@/components/ui/ErrorMessage';
 
 **Props:**
 
--   `message?: string` - The error message to display
--   `error?: Error | { message: string }` - Error object with message property
--   `title?: string` - Title for the error (optional)
--   `variant?: 'default' | 'destructive' | 'warning' | 'info'` - Visual variant
--   `size?: 'sm' | 'md' | 'lg'` - Size of the error message
--   `showIcon?: boolean` - Whether to show an icon (default: true)
--   `dismissible?: boolean` - Whether the error can be dismissed
--   `onDismiss?: () => void` - Callback when error is dismissed
--   `bordered?: boolean` - Whether to show in a bordered container
+- `message?: string` - The error message to display
+- `error?: Error | { message: string }` - Error object with message property
+- `title?: string` - Title for the error (optional)
+- `variant?: 'default' | 'destructive' | 'warning' | 'info'` - Visual variant
+- `size?: 'sm' | 'md' | 'lg'` - Size of the error message
+- `showIcon?: boolean` - Whether to show an icon (default: true)
+- `dismissible?: boolean` - Whether the error can be dismissed
+- `onDismiss?: () => void` - Callback when error is dismissed
+- `bordered?: boolean` - Whether to show in a bordered container
 
 ### 2. ErrorBoundary Component
 
@@ -56,10 +56,10 @@ import ErrorBoundary from '@/components/ui/ErrorBoundary';
 
 **Props:**
 
--   `children: ReactNode` - Components to wrap
--   `fallback?: (error: Error, errorInfo: ErrorInfo) => ReactNode` - Custom fallback UI
--   `onError?: (error: Error, errorInfo: ErrorInfo) => void` - Error callback
--   `showErrorDetails?: boolean` - Show detailed error info in development
+- `children: ReactNode` - Components to wrap
+- `fallback?: (error: Error, errorInfo: ErrorInfo) => ReactNode` - Custom fallback UI
+- `onError?: (error: Error, errorInfo: ErrorInfo) => void` - Error callback
+- `showErrorDetails?: boolean` - Show detailed error info in development
 
 ### 3. ToastProvider & useToast Hook
 
@@ -68,13 +68,12 @@ A toast notification system for displaying temporary error messages.
 ```tsx
 // Provider setup (already included in layout)
 import { ToastProvider } from '@/components/ui/ToastProvider';
-
-<ToastProvider position='top-right' maxToasts={5}>
-	<App />
-</ToastProvider>;
-
 // Usage in components
 import { useToast } from '@/components/ui/ToastProvider';
+
+<ToastProvider position="top-right" maxToasts={5}>
+	<App />
+</ToastProvider>;
 
 function MyComponent() {
 	const { showError, showWarning, showInfo } = useToast();
@@ -89,12 +88,12 @@ function MyComponent() {
 
 **useToast Hook Methods:**
 
--   `showError(message, title?, duration?)` - Show error toast
--   `showWarning(message, title?, duration?)` - Show warning toast
--   `showInfo(message, title?, duration?)` - Show info toast
--   `addToast(toast)` - Add custom toast
--   `removeToast(id)` - Remove specific toast
--   `clearAllToasts()` - Clear all toasts
+- `showError(message, title?, duration?)` - Show error toast
+- `showWarning(message, title?, duration?)` - Show warning toast
+- `showInfo(message, title?, duration?)` - Show info toast
+- `addToast(toast)` - Add custom toast
+- `removeToast(id)` - Remove specific toast
+- `clearAllToasts()` - Clear all toasts
 
 ### 4. useErrorHandler Hook
 
@@ -137,12 +136,12 @@ function MyComponent() {
 
 **Hook Methods:**
 
--   `error: Error | string | null` - Current error state
--   `hasError: boolean` - Whether there's an active error
--   `setError(error)` - Set an error manually
--   `clearError()` - Clear the current error
--   `handleError(error)` - Handle any error type
--   `withErrorHandling(operation)` - Wrapper for async operations
+- `error: Error | string | null` - Current error state
+- `hasError: boolean` - Whether there's an active error
+- `setError(error)` - Set an error manually
+- `clearError()` - Clear the current error
+- `handleError(error)` - Handle any error type
+- `withErrorHandling(operation)` - Wrapper for async operations
 
 ## Error Handling Patterns
 
@@ -165,8 +164,8 @@ function ContactForm() {
 
 	return (
 		<form>
-			<input type='email' name='email' />
-			{errors.email && <ErrorMessage message={errors.email} variant='warning' size='sm' />}
+			<input type="email" name="email" />
+			{errors.email && <ErrorMessage message={errors.email} variant="warning" size="sm" />}
 		</form>
 	);
 }
@@ -202,7 +201,7 @@ function DataComponent() {
 
 	return (
 		<div>
-			{error && <ErrorMessage error={error} variant='destructive' title='API Error' />}
+			{error && <ErrorMessage error={error} variant="destructive" title="API Error" />}
 			<button onClick={fetchData}>Load Data</button>
 		</div>
 	);
@@ -236,7 +235,7 @@ function AsyncComponent() {
 
 		const result = await withErrorHandling(async () => {
 			// Simulate async operation
-			await new Promise((resolve) => setTimeout(resolve, 2000));
+			await new Promise(resolve => setTimeout(resolve, 2000));
 
 			// Simulate potential error
 			if (Math.random() > 0.5) {
@@ -280,9 +279,9 @@ Visit `/errors` to see interactive examples of all error handling patterns and c
 
 The error handling system is already integrated into your application:
 
--   **ErrorBoundary** wraps your entire app in `layout.tsx`
--   **ToastProvider** provides global toast notifications
--   **Error examples** are available at `/errors` route
--   **Navigation** includes link to error examples
+- **ErrorBoundary** wraps your entire app in `layout.tsx`
+- **ToastProvider** provides global toast notifications
+- **Error examples** are available at `/errors` route
+- **Navigation** includes link to error examples
 
 You can now use these components throughout your application for consistent error handling.

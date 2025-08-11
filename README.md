@@ -20,6 +20,57 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Development Scripts
+
+This project includes several development scripts for code quality and consistency:
+
+```bash
+# Development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Code formatting with Prettier
+npm run format              # Format all files
+npm run format:check        # Check if files are formatted
+
+# Linting with ESLint
+npm run lint                # Check for linting errors
+npm run lint:fix            # Fix linting errors automatically
+
+# Combined checks
+npm run check               # Run format check and lint together
+```
+
+### Code Formatting
+
+This project uses **Prettier** for consistent code formatting with the following features:
+
+- Automatic import sorting (React → Next.js → Internal → Relative)
+- Tailwind CSS class sorting
+- Consistent formatting rules across all file types
+- Integration with ESLint to avoid conflicts
+
+See [`docs/PRETTIER.md`](docs/PRETTIER.md) for detailed configuration and usage.
+
+### VS Code Integration
+
+Recommended VS Code extensions are defined in `.vscode/extensions.json`:
+
+- Prettier - Code formatter
+- ESLint
+- Tailwind CSS IntelliSense
+
+The workspace is configured for:
+
+- Format on save
+- Automatic ESLint fixes
+- Import organization
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
