@@ -1,25 +1,55 @@
 {
+	"metadata": {
+		"site": {
+			"title": "ModernApp",
+			"titleTemplate": "%s | ModernApp",
+			"description": "A modern, responsive Next.js application with internationalization support, TypeScript, and Tailwind CSS",
+			"keywords": "Next.js, React, TypeScript, Tailwind CSS, Internationalization, Modern Web App",
+			"author": "ModernApp Team",
+			"siteName": "ModernApp",
+			"locale": "en_US",
+			"url": "https://modernapp.com"
+		}
+	},
 	"home": {
-		"title": "Welcome to MySite",
-		"description": "This is the home page.",
+		"title": "Welcome to ModernApp",
+		"description": "Build beautiful, fast, and modern web applications with our comprehensive Next.js boilerplate featuring TypeScript, Tailwind CSS, and internationalization.",
 		"metadata": {
-			"title": "Home - MySite",
-			"description": "Welcome to our homepage."
+			"title": "Home - ModernApp",
+			"description": "Modern Next.js boilerplate with TypeScript, Tailwind CSS, and i18n support."
 		}
 	},
 	"about": {
-		"title": "About Us",
-		"description": "This is the about page.",
+		"title": "About ModernApp",
+		"description": "Learn about our mission to provide developers with the best tools and frameworks for building modern web applications.",
 		"metadata": {
-			"title": "About Us - MySite",
-			"description": "Learn more about us on this page."
+			"title": "About Us - ModernApp",
+			"description": "We're passionate about creating tools that empower developers to build amazing applications with modern web technologies."
 		}
 	},
-
+	"contact": {
+		"title": "Contact Us",
+		"description": "Get in touch with our team. We'd love to hear from you and help with your project.",
+		"metadata": {
+			"title": "Contact Us - ModernApp",
+			"description": "Contact our team for questions, support, or collaboration opportunities."
+		},
+		"form": {
+			"name": "Name",
+			"email": "Email",
+			"message": "Message",
+			"namePlaceholder": "Your full name",
+			"emailPlaceholder": "your.email@example.com",
+			"messagePlaceholder": "Tell us about your project or ask any questions...",
+			"submit": "Send Message",
+			"sendMessage": "Send us a message"
+		}
+	},
 	"navigation": {
 		"menu": {
 			"about": "About",
-			"contact": "Contact"
+			"contact": "Contact",
+			"home": "Home"
 		}
 	}
 }

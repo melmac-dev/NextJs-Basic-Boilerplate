@@ -1,18 +1,55 @@
 {
+	"metadata": {
+		"site": {
+			"title": "ModernApp",
+			"titleTemplate": "%s | ModernApp",
+			"description": "Eine moderne, responsive Next.js-Anwendung mit Internationalisierung, TypeScript und Tailwind CSS",
+			"keywords": "Next.js, React, TypeScript, Tailwind CSS, Internationalisierung, Moderne Web-App",
+			"author": "ModernApp Team",
+			"siteName": "ModernApp",
+			"locale": "de_DE",
+			"url": "https://modernapp.com"
+		}
+	},
 	"home": {
-		"title": "Willkommen bei MeineSeite",
-		"description": "Dies ist die Startseite.",
+		"title": "Willkommen bei ModernApp",
+		"description": "Erstellen Sie schöne, schnelle und moderne Webanwendungen mit unserem umfassenden Next.js-Boilerplate mit TypeScript, Tailwind CSS und Internationalisierung.",
 		"metadata": {
-			"title": "Startseite - MeineSeite",
-			"description": "Willkommen auf unserer Homepage."
+			"title": "Startseite - ModernApp",
+			"description": "Modernes Next.js-Boilerplate mit TypeScript, Tailwind CSS und i18n-Unterstützung."
 		}
 	},
 	"about": {
-		"title": "Über uns",
-		"description": "Das ist die Über-uns-Seite.",
+		"title": "Über ModernApp",
+		"description": "Erfahren Sie mehr über unsere Mission, Entwicklern die besten Tools und Frameworks für die Erstellung moderner Webanwendungen zu bieten.",
 		"metadata": {
-			"title": "Über uns - MeineSeite",
-			"description": "Erfahren Sie mehr über uns auf dieser Seite."
+			"title": "Über uns - ModernApp",
+			"description": "Wir sind leidenschaftlich daran interessiert, Tools zu schaffen, die Entwickler dabei unterstützen, erstaunliche Anwendungen mit modernen Webtechnologien zu erstellen."
+		}
+	},
+	"contact": {
+		"title": "Kontaktieren Sie uns",
+		"description": "Setzen Sie sich mit unserem Team in Verbindung. Wir würden gerne von Ihnen hören und Ihnen bei Ihrem Projekt helfen.",
+		"metadata": {
+			"title": "Kontakt - ModernApp",
+			"description": "Kontaktieren Sie unser Team für Fragen, Support oder Kooperationsmöglichkeiten."
+		},
+		"form": {
+			"name": "Name",
+			"email": "E-Mail",
+			"message": "Nachricht",
+			"namePlaceholder": "Ihr vollständiger Name",
+			"emailPlaceholder": "ihre.email@example.com",
+			"messagePlaceholder": "Erzählen Sie uns von Ihrem Projekt oder stellen Sie Fragen...",
+			"submit": "Nachricht senden",
+			"sendMessage": "Senden Sie uns eine Nachricht"
+		}
+	},
+	"navigation": {
+		"menu": {
+			"about": "Über uns",
+			"contact": "Kontakt",
+			"home": "Startseite"
 		}
 	}
 }
