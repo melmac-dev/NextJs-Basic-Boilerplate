@@ -51,5 +51,18 @@
 			"contact": "Kontakt",
 			"home": "Startseite"
 		}
+	},
+	"admin": {
+		"header": {
+			"title": "Admin-Dashboard",
+			"userProfile": "Admin-Benutzer"
+		},
+		"navigation": {
+			"dashboard": "Dashboard",
+			"users": "Benutzer",
+			"settings": "Einstellungen",
+			"analytics": "Analytics",
+			"backToSite": "Zurück zur Website"
+		}
 	}
 }

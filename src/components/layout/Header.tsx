@@ -8,6 +8,8 @@ import { usePathname } from 'next/navigation';
 
 import ThemeToggle from '@/components/ui/ThemeToggle';
 
+import Navigation from './Navigation';
+
 const Header: React.FC = () => {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -51,35 +53,7 @@ const Header: React.FC = () => {
 
 					{/* Desktop Navigation */}
 					<div className="hidden items-center space-x-6 md:flex">
-						<nav className="flex items-center space-x-6">
-							<Link
-								href="/"
-								className={`hover:text-primary-600 group relative text-sm font-medium transition-colors duration-200 ${pathname === '/' ? 'text-primary-600' : 'text-muted-foreground'} `}
-							>
-								Home
-								<span
-									className={`bg-primary-600 absolute -bottom-1 left-0 h-0.5 w-0 transition-all duration-200 group-hover:w-full ${pathname === '/' ? 'w-full' : ''} `}
-								/>
-							</Link>
-							<Link
-								href="/about"
-								className={`hover:text-primary-600 group relative text-sm font-medium transition-colors duration-200 ${pathname.includes('/about') ? 'text-primary-600' : 'text-muted-foreground'} `}
-							>
-								{t('menu.about')}
-								<span
-									className={`bg-primary-600 absolute -bottom-1 left-0 h-0.5 w-0 transition-all duration-200 group-hover:w-full ${pathname.includes('/about') ? 'w-full' : ''} `}
-								/>
-							</Link>
-							<Link
-								href="/contact"
-								className={`hover:text-primary-600 group relative text-sm font-medium transition-colors duration-200 ${pathname.includes('/contact') ? 'text-primary-600' : 'text-muted-foreground'} `}
-							>
-								{t('menu.contact')}
-								<span
-									className={`bg-primary-600 absolute -bottom-1 left-0 h-0.5 w-0 transition-all duration-200 group-hover:w-full ${pathname.includes('/contact') ? 'w-full' : ''} `}
-								/>
-							</Link>
-						</nav>
+						<Navigation />
 
 						<div className="flex items-center space-x-3">
 							{/* Theme Toggle */}
