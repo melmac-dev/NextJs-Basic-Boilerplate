@@ -1,7 +1,10 @@
-import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 
-export async function generateLocalizedMetadata(locale: string, namespace: string): Promise<Metadata> {
+export async function generateLocalizedMetadata(
+	locale: string,
+	namespace: string
+): Promise<Metadata> {
 	const t = await getTranslations({ locale, namespace });
 
 	return {

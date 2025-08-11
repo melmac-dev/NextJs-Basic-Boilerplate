@@ -40,18 +40,13 @@ const Card: React.FC<CardProps> = ({
 		lg: 'shadow-medium',
 	};
 
-	const hoverClasses = hover ? 'transition-all duration-300 hover:shadow-lg hover:-translate-y-1' : '';
+	const hoverClasses = hover
+		? 'transition-all duration-300 hover:shadow-lg hover:-translate-y-1'
+		: '';
 
 	return (
 		<div
-			className={`
-				rounded-xl 
-				${variantClasses[variant]} 
-				${paddingClasses[padding]} 
-				${shadowClasses[shadow]} 
-				${hoverClasses} 
-				${className}
-			`}
+			className={`rounded-xl ${variantClasses[variant]} ${paddingClasses[padding]} ${shadowClasses[shadow]} ${hoverClasses} ${className} `}
 		>
 			{children}
 		</div>

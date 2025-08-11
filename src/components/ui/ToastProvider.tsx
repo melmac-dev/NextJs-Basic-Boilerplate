@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import React, { ReactNode, createContext, useCallback, useContext, useState } from 'react';
+
 import ErrorMessage from './ErrorMessage';
 
 interface Toast {
@@ -38,13 +39,27 @@ interface ToastProviderProps {
 	/** Maximum number of toasts to show at once */
 	maxToasts?: number;
 	/** Default position for toasts */
-	position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top-center' | 'bottom-center';
+	position?:
+		| 'top-right'
+		| 'top-left'
+		| 'bottom-right'
+		| 'bottom-left'
+		| 'top-center'
+		| 'bottom-center';
 }
 
-export const ToastProvider: React.FC<ToastProviderProps> = ({ children, maxToasts = 5, position = 'top-right' }) => {
+export const ToastProvider: React.FC<ToastProviderProps> = ({
+	children,
+	maxToasts = 5,
+	position = 'top-right',
+}) => {
 	const [toasts, setToasts] = useState<Toast[]>([]);
 
 	const generateId = () => Math.random().toString(36).substr(2, 9);
+
+	const removeToast = useCallback((id: string) => {
+		setToasts(prev => prev.filter(toast => toast.id !== id));
+	}, []);
 
 	const addToast = useCallback(
 		(toast: Omit<Toast, 'id'>) => {
@@ -56,7 +71,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children, maxToast
 				...toast,
 			};
 
-			setToasts((prev) => {
+			setToasts(prev => {
 				const updated = [...prev, newToast];
 				// Remove excess toasts if we exceed maxToasts
 				return updated.slice(-maxToasts);
@@ -65,16 +80,12 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children, maxToast
 			// Auto-remove toast after duration
 			if (newToast.duration && newToast.duration > 0) {
 				setTimeout(() => {
-					removeToast(id);
+					setToasts(prev => prev.filter(toast => toast.id !== id));
 				}, newToast.duration);
 			}
 		},
 		[maxToasts]
 	);
-
-	const removeToast = useCallback((id: string) => {
-		setToasts((prev) => prev.filter((toast) => toast.id !== id));
-	}, []);
 
 	const clearAllToasts = useCallback(() => {
 		setToasts([]);
@@ -151,11 +162,11 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children, maxToast
 
 			{/* Toast Container */}
 			<div className={`fixed z-50 ${getPositionClasses()}`}>
-				<div className='space-y-2 max-w-sm w-full'>
-					{toasts.map((toast) => (
+				<div className="w-full max-w-sm space-y-2">
+					{toasts.map(toast => (
 						<div
 							key={toast.id}
-							className='transform transition-all duration-300 ease-in-out'
+							className="transform transition-all duration-300 ease-in-out"
 							style={{
 								animation: 'slideInFromRight 0.3s ease-out',
 							}}
@@ -166,7 +177,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children, maxToast
 								variant={toast.variant}
 								dismissible={toast.dismissible}
 								onDismiss={() => removeToast(toast.id)}
-								className='shadow-lg'
+								className="shadow-lg"
 							/>
 						</div>
 					))}
