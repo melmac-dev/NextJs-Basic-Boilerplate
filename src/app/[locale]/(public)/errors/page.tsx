@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 
-import ErrorExamples from '../../../components/examples/ErrorExamples';
+import ErrorExamples from '@/components/examples/ErrorExamples';
 
 interface ErrorPageProps {
 	params: Promise<{ locale: string }>;

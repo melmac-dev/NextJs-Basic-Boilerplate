@@ -14,10 +14,10 @@ const Navigation: React.FC<NavigationProps> = ({ className = '', orientation = '
 	const pathname = usePathname();
 
 	const navigationItems = [
-		{ href: '/', label: 'Home' },
 		{ href: '/about', label: t('menu.about') },
 		{ href: '/contact', label: t('menu.contact') },
 		{ href: '/errors', label: 'Error Examples' },
+		{ href: '/admin', label: 'Admin', isAdmin: true },
 	];
 
 	const linkClasses =

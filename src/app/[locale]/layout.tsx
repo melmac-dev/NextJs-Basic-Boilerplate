@@ -1,59 +1,81 @@
-import { Metadata } from 'next';
-import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { Inter } from 'next/font/google';
+import React from 'react';
+
+import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-import Footer from '@/components/layout/Footer';
-import Header from '@/components/layout/Header';
-import ErrorBoundary from '@/components/ui/ErrorBoundary';
 import { ToastProvider } from '@/components/ui/ToastProvider';
 import { routing } from '@/i18n/routing';
-import { generateSiteMetadata } from '@/lib/metadata';
 import '@/styles/globals.css';
 
-const inter = Inter({
-	subsets: ['latin'],
-	display: 'swap',
-	variable: '--font-inter',
-});
-
-export async function generateMetadata({
-	params,
-}: {
-	params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-	const { locale } = await params;
-	return generateSiteMetadata(locale);
-}
-
-export default async function RootLayout({
-	children,
-	params,
-}: Readonly<{
+interface RootLayoutProps {
 	children: React.ReactNode;
 	params: Promise<{ locale: string }>;
-}>) {
+}
+
+export async function generateMetadata({ params }: RootLayoutProps): Promise<Metadata> {
 	const { locale } = await params;
-	if (!hasLocale(routing.locales, locale)) {
+	const t = await getTranslations({ locale, namespace: 'metadata.site' });
+
+	return {
+		title: {
+			template: t('titleTemplate'),
+			default: t('title'),
+		},
+		description: t('description'),
+		keywords: t('keywords'),
+		authors: [{ name: t('author') }],
+		creator: t('author'),
+		publisher: t('author'),
+		openGraph: {
+			type: 'website',
+			locale: locale,
+			url: t('url'),
+			title: t('title'),
+			description: t('description'),
+			siteName: t('siteName'),
+		},
+		twitter: {
+			card: 'summary_large_image',
+			title: t('title'),
+			description: t('description'),
+			creator: `@${t('author')}`,
+		},
+		robots: {
+			index: true,
+			follow: true,
+			googleBot: {
+				index: true,
+				follow: true,
+				'max-video-preview': -1,
+				'max-image-preview': 'large',
+				'max-snippet': -1,
+			},
+		},
+	};
+}
+
+export default async function RootLayout({ children, params }: RootLayoutProps) {
+	const { locale } = await params;
+
+	// Ensure that the incoming `locale` is valid
+	if (!routing.locales.includes(locale as 'en' | 'de')) {
 		notFound();
 	}
 
+	// Providing all messages to the client
+	// side is the easiest way to get started
+	const messages = await getMessages();
+
 	return (
-		<html lang={locale} suppressHydrationWarning className={inter.variable}>
-			<NextIntlClientProvider>
-				<body
-					className={`${inter.className} bg-background text-foreground flex min-h-screen flex-col antialiased`}
-					cz-shortcut-listen="true"
-				>
-					<ErrorBoundary showErrorDetails={process.env.NODE_ENV === 'development'}>
-						<ToastProvider position="top-right" maxToasts={5}>
-							<Header />
-							<main className="flex-grow">{children}</main>
-							<Footer />
-						</ToastProvider>
-					</ErrorBoundary>
-				</body>
-			</NextIntlClientProvider>
+		<html lang={locale} suppressHydrationWarning>
+			<head />
+			<body className="bg-background min-h-screen font-sans antialiased" cz-shortcut-listen="true">
+				<NextIntlClientProvider messages={messages}>
+					<ToastProvider>{children}</ToastProvider>
+				</NextIntlClientProvider>
+			</body>
 		</html>
 	);
 }
